@@ -145,7 +145,7 @@ func extractLinksFromPage(URL *models.URL) (links []*models.URL) {
 				continue
 			}
 
-			tokenLinks = extractor.LinkRegex.FindAllString(token, -1)
+			tokenLinks = extractor.FindLinksInText(token)
 		} else {
 			tokenLinks = extractor.LinkRegexStrict.FindAllString(token, -1)
 		}

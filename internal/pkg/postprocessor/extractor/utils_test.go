@@ -189,6 +189,27 @@ func TestLinkRegex(t *testing.T) {
 	}
 }
 
+func TestFindLinksInText(t *testing.T) {
+	tests := []struct {
+		input    string
+		expected []string
+	}{
+		{`<a href="https://www.unicef.org/">http://www.unicef.org.</a></p>`, []string{"https://www.unicef.org/", "http://www.unicef.org"}},
+		{"See https://example.com/a/page. Then http://example.org, or http://example.net/x?y=1;", []string{"https://example.com/a/page", "http://example.org", "http://example.net/x?y=1"}},
+		{"Really? https://example.com/!?", []string{"https://example.com/"}},
+		{"page: https://en.wikipedia.org/wiki/Pipeline_(Unix).", []string{"https://en.wikipedia.org/wiki/Pipeline_(Unix)"}},
+		{"https://example.com/file.tar.gz", []string{"https://example.com/file.tar.gz"}},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.input, func(t *testing.T) {
+			if result := FindLinksInText(tt.input); !slices.Equal(result, tt.expected) {
+				t.Errorf("expected %v, got %v", tt.expected, result)
+			}
+		})
+	}
+}
+
 func TestQuotedLinkRegex(t *testing.T) {
 	tests := []struct {
 		name     string

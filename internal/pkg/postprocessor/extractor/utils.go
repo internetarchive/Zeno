@@ -24,6 +24,18 @@ func MustStrictHTTPOnly() *regexp.Regexp {
 	return re
 }
 
+// FindLinksInText returns the URLs that LinkRegex finds in free text, without
+// trailing sentence punctuation: "visit http://example.com." gives
+// "http://example.com". Closing parentheses are kept because they are often
+// part of the URL (https://en.wikipedia.org/wiki/Pipeline_(Unix)).
+func FindLinksInText(s string) []string {
+	links := LinkRegex.FindAllString(s, -1)
+	for i := range links {
+		links[i] = strings.TrimRight(links[i], ".,;:!?")
+	}
+	return links
+}
+
 // Helper function to call FindAllStringSubmatch on quotedLinkRegex and return only the capturing group (Quoted URL).
 func QuotedLinkRegexFindAll(s string) []string {
 	matches := quotedLinkRegex.FindAllStringSubmatch(s, -1)

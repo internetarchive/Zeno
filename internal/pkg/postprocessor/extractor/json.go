@@ -85,7 +85,7 @@ func findURLs(data any, links *[]string) {
 		// find links in text
 		var linksFromText []string
 		if !config.Get().StrictRegex {
-			linksFromText = LinkRegex.FindAllString(v, -1)
+			linksFromText = FindLinksInText(v)
 		} else {
 			linksFromText = LinkRegexStrict.FindAllString(v, -1)
 		}
