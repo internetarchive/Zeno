@@ -131,13 +131,15 @@ func Stop() {
 				}
 			}
 		}()
-		globalArchiver.Client.WaitGroup.Wait()
+		// Only one of Client and ClientWithProxy is set, depending on --proxy.
+		clients := GetClients()
+		for _, c := range clients {
+			c.WaitGroup.Wait()
+		}
 		stopLocalWatcher <- struct{}{}
 		logger.Debug("WARC writing finished")
-		globalArchiver.Client.Close()
-		if globalArchiver.ClientWithProxy != nil {
-			globalArchiver.ClientWithProxy.WaitGroup.Wait()
-			globalArchiver.ClientWithProxy.Close()
+		for _, c := range clients {
+			c.Close()
 		}
 
 		logger.Info("stopped")
