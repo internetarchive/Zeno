@@ -23,7 +23,7 @@ require (
 	github.com/grafov/m3u8 v0.12.1
 	github.com/hashicorp/consul/api v1.35.1
 	github.com/internetarchive/gocrawlhq v1.2.36
-	github.com/internetarchive/gowarc v0.8.106
+	github.com/internetarchive/gowarc v0.8.107
 	github.com/maypok86/otter v1.2.4
 	github.com/ncruces/go-sqlite3 v0.38.1
 	github.com/pdfcpu/pdfcpu v0.16.4
@@ -71,7 +71,7 @@ require (
 	github.com/hashicorp/serf v0.10.4 // indirect
 	github.com/hhrutter/tiff v1.0.7 // indirect
 	github.com/inconshreveable/mousetrap v1.1.0 // indirect
-	github.com/klauspost/compress v1.20.3 // indirect
+	github.com/klauspost/compress v1.20.5 // indirect
 	github.com/klauspost/cpuid/v2 v2.0.12 // indirect
 	github.com/lucasb-eyer/go-colorful v1.3.0 // indirect
 	github.com/mattn/go-colorable v0.1.15 // indirect
