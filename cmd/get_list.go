@@ -120,7 +120,7 @@ func readRemoteURLList(URL string) (urls []string, err error) {
 	// Set user agent, use default if not configured
 	userAgent := config.Get().UserAgent
 	if userAgent == "" {
-		userAgent = "Mozilla/5.0 (compatible; Zeno)"
+		userAgent = config.DefaultUserAgent()
 	}
 	req.Header.Set("User-Agent", userAgent)
 
