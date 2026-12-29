@@ -206,6 +206,18 @@ func Get() *Config {
 	return config
 }
 
+// DefaultUserAgent returns the User-Agent Zeno sends when none is configured.
+func DefaultUserAgent() string {
+	version := utils.GetVersion()
+
+	// If Version is a commit hash, we only take the first 7 characters
+	if len(version.Version) >= 40 {
+		version.Version = version.Version[:7]
+	}
+
+	return "Mozilla/5.0 (compatible; archive.org_bot +http://archive.org/details/archive.org_bot) Zeno/" + version.Version + " warc/" + version.WarcVersion
+}
+
 // Useful for testing
 func Set(cfg *Config) {
 	config = cfg
@@ -338,14 +350,7 @@ func GenerateCrawlConfig() error {
 	}
 
 	if config.UserAgent == "" {
-		version := utils.GetVersion()
-
-		// If Version is a commit hash, we only take the first 7 characters
-		if len(version.Version) >= 40 {
-			version.Version = version.Version[:7]
-		}
-
-		config.UserAgent = "Mozilla/5.0 (compatible; archive.org_bot +http://archive.org/details/archive.org_bot) Zeno/" + version.Version + " warc/" + version.WarcVersion
+		config.UserAgent = DefaultUserAgent()
 		slog.Info("User-Agent set to", "user-agent", config.UserAgent)
 	}
 
